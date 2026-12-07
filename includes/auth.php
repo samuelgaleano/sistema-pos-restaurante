@@ -42,7 +42,8 @@ if (session_status() === PHP_SESSION_NONE) {
 // de confianza. No hace falta tocar formulario por formulario.
 function pos_csrf_hosts_confiables() {
     $hosts = [strtolower($_SERVER['HTTP_HOST'] ?? ''), 'localhost', '127.0.0.1',
-              'portafolio-pixies.vercel.app', 'pos-restaurante-demo.onrender.com'];
+              'portafolio-pixies.vercel.app', 'pos-restaurante-demo.onrender.com',
+              'www.pixiesdesigngroup.com', 'pixiesdesigngroup.com'];
     $extra = getenv('CSRF_TRUSTED_HOSTS');
     if ($extra) {
         foreach (explode(',', $extra) as $h) $hosts[] = strtolower(trim($h));
